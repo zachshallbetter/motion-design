@@ -1,0 +1,46 @@
+# Motion Design
+
+A taxonomy of motion design, a Claude skill built on it, and a lab for testing what viewers actually perceive.
+
+## What is here
+
+| Folder | Contents |
+|---|---|
+| `taxonomy/` | *Motion Design Taxonomy: From Origins to Craft*, exported to Markdown (v1.13 plus draft Cards K). Origins, style families, layout, camera, timing, blur, physics, light and sound; studio and practitioner chapters; technique cards with parameters, failure modes and checks. |
+| `skill/motion-design/` | The motion-design skill (v2.8): `SKILL.md`, helper scripts and reference files. Plans and builds short animations through a brief, staged approvals, a scene model, material physics, and motion and performance checks. |
+| `lab/grip-to-release/` | The first lab exercise: three takes of one paper-dart throw on the same camera and artwork, with synced playback, frame stepping, a mark for the frame where the plane feels free of the hand, and the scene data to compare against. `site/` is the page; `src/` renders the frames. |
+
+## Why the lab exists
+
+A piece can satisfy every geometric check and still feel wrong. In the lab's three takes the dart is in contact until its
+release frame and clear of the hand after it, every time. In the first take the hand is moving at 82 cm/s when the dart
+leaves at 418 cm/s; in the other two the dart leaves at the hand's own speed. Only one of the three reads as thrown. The
+skill's `handoff()` and `follow_through()` checks came out of that exercise.
+
+## Using the skill
+
+Zip `skill/motion-design/` and add it to Claude as a custom skill, or copy the folder into a skills directory. The
+scripts need Python with Pillow, NumPy and SciPy, and ffmpeg. `CHANGELOG.md` records what changed in each version and why.
+
+## Running the lab locally
+
+```
+cd lab/grip-to-release/src && python build_frames.py     # renders 360 frames into frames/ and writes metrics.json
+cd ../site && python -m http.server                       # then open http://localhost:8000
+```
+
+The page reads `frames/A.json`, `B.json`, `C.json` (base64 JPEG frames) and `metrics.json`.
+
+## Status and limits
+
+- Numeric defaults in the taxonomy and the skill are starting points. Cards mark whether a value is documented or a working default; the draft Cards K have not been tested with viewers.
+- Hands, faces and illustrated scenery drawn in code fall well short of drawn or generated artwork. The skill says so in its brief.
+- The skill's v2.8 changes were tested function by function, not yet by a full production.
+
+## Third-party material
+
+See `NOTICE.md`.
+
+## Licence
+
+Not yet chosen.

@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.DS_Store
+lab/grip-to-release/src/frames/
+stage_log.json
