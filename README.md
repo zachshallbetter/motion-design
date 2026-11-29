@@ -47,4 +47,4 @@ See `NOTICE.md`.
 
 ## Licence
 
-Not yet chosen.
+MIT, see `LICENSE`. Third-party material listed in `NOTICE.md` keeps its own licence.
