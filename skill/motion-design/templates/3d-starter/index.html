@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      /* Ground: one place to change for a light or dark brand (also set SHADOW_* in scene.js) */
+      :root { --ground: #120b07; --glow: #4a2410; --mid: #24130a; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden;
+        background: radial-gradient(ellipse 46% 34% at 70% 78%, var(--glow) 0%, var(--mid) 50%, var(--ground) 100%); }
+      /* The 3D canvas fills the frame (drawn at 2x, shown at 1x) so shadows and motion never hit its
+         edge; scene.js places the hero in the frame with the camera */
+      #hero3d { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    </style>
+  </head>
+  <body>
+    <!-- LOOP LENGTH: 12 seconds, written in three places: the root's data-duration, the stage's
+         data-duration, and tl.set(..., 12) below. Change all three together. -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1920" data-height="1080">
+      <!-- The canvas sits in a timed wrapper: .clip on the canvas itself would stretch it to the full frame -->
+      <div id="stage" class="clip" data-start="0" data-duration="12">
+        <canvas id="hero3d" width="3840" height="2160"></canvas>
+      </div>
+      <!-- Copy, UI cards and other scenes go here as timed .clip elements -->
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, 12); // holds the composition's length; add copy and UI tweens at absolute times
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="importmap">{ "imports": { "three": "./lib/three.module.js" } }</script>
+    <script type="module" src="scene.js"></script>
+  </body>
+</html>

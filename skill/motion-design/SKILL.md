@@ -1,9 +1,9 @@
 ---
 name: motion-design
-description: Plan and build short animations and motion pieces (product shots, cut-out animation from supplied images, logo and type animation, explainers, loops, social shorts) through a brief, staged approvals, a real scene model and motion checks. Use whenever someone asks for an animation, a video of something moving, a motion graphic, an animated short, or to animate images they supply, and whenever revising one, even if they name another animation skill or tool.
+description: Plan and build short animations and motion pieces (product shots and 3D heroes, cut-out animation from supplied images, logo and type animation, UI and explainers, loops, social shorts, store previews, site hero loops) through a brief, direction, staged approvals, a real scene model and motion checks, then render them locally with Python frames or HyperFrames (HTML, GSAP, Three.js) and verify the file. Use whenever someone asks for an animation, a video of something moving, a motion graphic, an animated short, or to animate images they supply, and whenever revising one.
 ---
 
-# Motion design (v2.8)
+# Motion design (v3.0)
 
 This skill exists because the expensive mistake in motion work is building the wrong thing well. The session it came from spent thirty minutes producing a cartoon kid at a picnic when the person wanted a photographed pretzel dipped in cheese. Everything below is ordered to make that impossible: agree on the picture first, show cheap things before expensive ones, model the scene properly from the start, and check motion in ways that match what a viewer sees.
 
@@ -14,6 +14,8 @@ If `scripts/motion_tools.py` and `scripts/pipeline.py` came with this skill, imp
 **Reading order.** For the first reply, act on sections 1 and 2 only and send it before opening any script or reference. After the direction is chosen, read sections 3 to 14 and the two scripts. **What is bundled and what is not.** The bundled helpers cover only what recurs across projects: cameras, easing, timelines, gravity and air, rendering and checks. Machinery specific to one subject (a fold engine, a character rig, a fluid, a hand) is yours to build for the job, in the motion-test stage, with its time stated up front. Do not wait for a helper and do not treat its absence as a gap in the skill.
 
 Open a reference file only when its trigger in section 15 applies, and section 16 only when work will be delegated.
+
+**Two render paths, one process.** Python frames (`scripts/pipeline.py`) suit cut-out animation of supplied photographs and anything drawn per frame. HyperFrames (`references/hyperframes.md`) renders HTML, CSS and GSAP from time alone, with Three.js for lit 3D (`references/3d.md`); it suits type, UI, cards, layout-led pieces, store previews and site loops, and has starters in `templates/`. After Effects, Blender, Photoshop and Illustrator join for the jobs they do better (`references/tools.md`). The brief, approvals, scene sheet, checks and reporting below apply to every path.
 
 ## 1. Brief before anything is built
 
@@ -27,12 +29,13 @@ Do these in the first reply, before any tool work beyond looking at what was att
 | What the reference looks like | Method | Honest limit to state |
 |---|---|---|
 | Photographs or supplied artwork that should move | Cut-out compositing: their images as sprites in a scene | Photos do not deform; liquids and cloth will not flow |
-| Flat shapes, type, logos, charts, UI | Vector or procedural animation drawn in code | Looks designed, not filmed |
-| Solid objects turning, real lighting | 3D render | Needs models and render time; check for a GPU |
+| Flat shapes, type, logos, charts, UI, cards, screens | Animation drawn in code: HyperFrames (`templates/social-starter`, `references/hyperframes.md`) for layout and type, Python frames for drawn work | Looks designed, not filmed |
+| Solid objects turning, real lighting | 3D: Three.js inside HyperFrames (`templates/3d-starter`, `references/3d.md`), or Blender for hero close-ups (`references/tools.md`) | Models are built or supplied; check for a GPU; photoreal needs real or sampled textures (`references/generation.md`) |
 | Hand-drawn or painted illustration with figures, hands or faces that must act | Supplied drawings as replacement poses (several per action), or a generator | Code cannot draw convincing hands or faces; ask for the poses or scope them out |
 | Live-action realism, fluid motion, faces | A video generator | Not available unless the session has one; say so and offer the nearest method |
 
-5. **Preflight for real, in the second reply.** The first reply normally makes no capability claims and needs no tools. The exception: when the request hinges on a capability (realistic hands or faces, live-action footage, a named tool), run a short check first and state the limit in the first reply. Before the scene sheet, run the checks (renderer, GPU, ffmpeg, fonts, sound tools, seconds per frame) before saying what is possible. Do not claim a check you did not run.
+5. **Destination, in the second reply** unless the request names it: social reel, store preview, site loop, landscape video or an editor handoff. Read `references/destinations.md` before the scene sheet and state any rule that changes the request (an accepted size that differs from the one asked for, a store's screen-capture rule, safe areas, a loop).
+6. **Preflight for real, in the second reply.** The first reply normally makes no capability claims and needs no tools. The exception: when the request hinges on a capability (realistic hands or faces, live-action footage, a named tool), run a short check first and state the limit in the first reply. Before the scene sheet, run the checks (renderer, GPU, ffmpeg, fonts, sound tools, seconds per frame) before saying what is possible. Do not claim a check you did not run.
 
 **When a reference is supplied** (a storyboard, a clip, artwork), skip the directions and ask the one thing it leaves open: whether it is a plan to follow or artwork to use, and what to do about any part the tools cannot do well. The cap for this reply is about 150 words.
 
@@ -50,11 +53,15 @@ When a note is ambiguous, state your reading in one line and act on it only if b
 
 ## 3. The scene sheet
 
+**Production pieces get direction first.** For anything beyond a one-shot test (a campaign film, a store preview, a brand loop), write the treatment and the emotion curve and make two to four style frames before the sheet, and show them with the storyboard (`references/direction.md`). Choose the tools per element at the same time (`references/tools.md`). A physical action also runs the realism gate first (`references/realism.md`).
+
 Write this as the first act after the direction is agreed, before the storyboard, and save it as a file. A scene sheet written after the build is a report, not a plan. Keep it current: it is the shared source of truth and it prevents guessing sizes and directions from pixels. Skip fields the request makes obvious; ask about the rest in one message.
 
 ```
 SCENE SHEET
 Request (their words):
+Destination:   where it plays and the rules that come with it (references/destinations.md)
+Treatment:     spirit, goal, big idea; emotion curve: feeling and energy per beat (references/direction.md)
 In the scene:                    NOT in it:                 added by me (needs a yes):
 Reference:                       format / duration / fps:
 Lineage:       references they named and what is borrowed from each (leave blank if they gave none; do not invent any)
@@ -123,6 +130,8 @@ When `scripts/pipeline.py` is present, use its one-call commands; do not write a
 | Exact full-size frames from a file | `grab(path, [184, 200])` |
 | Join re-rendered segments or separate shots without re-encoding | `join(["a.mp4", "b.mp4"], "out.mp4")` |
 | Faceted 3D subjects (folded paper, boxes, cards) | `draw_facets(img, cam, facets)` and `ground_shadow_pts(points)` in `motion_tools.py` |
+| A HyperFrames build: check, snapshots, draft, master | `hf check`, `hf snapshot`, `hf render` (`references/hyperframes.md`) |
+| Facts, expectations and the loop seam of any rendered file | `scripts/verify.sh <file> --loop --expect WxH --max-fps 30 --min-s N --max-s N` |
 
 Loop limits, so checking does not become the work:
 
@@ -147,6 +156,8 @@ When images are supplied, audit before animating and report it.
 - Paired states (dry and wet, whole and bitten, full and empty) share a canvas so swaps do not jump.
 
 Then say what is missing and what each missing piece would fix: the whole object, its parts, each state, liquids at several drip stages, containers at several fill levels, debris, the surface, recorded sound.
+
+To make what is missing, go code first, then local tools, then generation, and ask before any paid generation: route, count and credits (`references/generation.md`). Check in every asset, supplied or made, against `references/assets.md` (colour spaces for PBR maps, cutout edges, tile tests) and log its source on the scene sheet's Provenance line. The brand's own photography often carries enough to sample from before generating anything.
 
 ## 6. Volume and constraints
 
@@ -424,6 +435,7 @@ Each time you send a version:
 - For a revision: each note tied to its shot, frame range and version, with `compare` sheets of old against new at the same frames.
 - What is still weak, and what asset or decision would fix each item.
 - How long it took against the budget.
+- At the finish: every deliverable the destination needs (cut-downs, an alpha file, a poster frame, a loop-safe copy, the project file when a tool built a shot), each with `scripts/verify.sh`'s printed facts.
 - At most one question.
 
 **Specify and verify.** A piece is specified when each row has an answer in the scene sheet, and verified when each check has been run on the final file. Report the table, with "not checkable from stills" where that is the truth.
@@ -463,6 +475,9 @@ Keep **open issues** (resolve or carry each one explicitly next pass, without be
 - A cause shown so early the impact is no surprise, or a reaction with no calm pose before it.
 - An object leaving a hand at a speed the hand never had; a hand that stops on the release frame; a grip with every digit on one side.
 - A limb or sleeve that ends inside the frame; a title that restarts the subject's motion; a state change the viewer never saw.
+- A first frame with nothing in it (it is the thumbnail), or text under a platform's buttons and captions.
+- A one-way event looped by playing it backwards (leaves flying back into a jar, a peel rewinding).
+- An object so idealised it reads as fake: rigid rings, perfectly straight cut edges, nothing resting slightly askew.
 - Light things falling on a clean arc, paper bending like rubber, a fold that lands dead flat with no give, a glide with constant speed and height.
 
 ## 15. Bundled files (when installed from the package)
@@ -478,6 +493,20 @@ Keep **open issues** (resolve or carry each one explicitly next pass, without be
 - `references/review.md`: performance review: risk tests, acting checks at a contact or release, joins as pairs, shot-aware checks, viewing size and comfort, revisions, provenance. Read when writing the Risks line and before every check round.
 - `references/repair-index.md`: likely causes, checks and fixes by symptom. Read when a note describes how something feels.
 - `references/draft-cards.md`: cards the taxonomy does not have yet: hand and object interaction (pinch, brace, press, hand-off, release), process clarity, continuity across a join, look recipes, value structure, depth, attention, sound, cadence, planning. Search it like the technique cards.
+- `scripts/verify.sh`: facts of a rendered file (codec, size, frame rate, length, audio), expectations with a failing exit, a 12-frame contact sheet, and the loop seam against the median frame step.
+- `templates/social-starter/`: a 9:16 4K HyperFrames project with the shared social safe box as layout regions, copy-swap, count-up and reading-time helpers, grain and a hero slot.
+- `templates/3d-starter/`: a HyperFrames and Three.js project: engine (renderer, studio light, soft shadows, shadow floor, PBR loader, helpers) and one HERO section to replace; `vendor-three.sh` pins Three.js locally.
+- `references/hyperframes.md`: the browser render path: pinned CLI, presets by destination, the composition contract, reading `check`. Read before any HyperFrames build.
+- `references/destinations.md`: social safe areas, store preview rules, site loops, editor handoffs. Read at the brief's second reply.
+- `references/direction.md`: treatment, emotion curve, style frames, shot design, timeline sheets and studio review. Read for production pieces.
+- `references/tools.md`: which tool does which job (HyperFrames, Three.js, Blender, After Effects, Photoshop, Illustrator), working with them over MCP, keeping several in sync.
+- `references/generation.md`: making images: code, local tools, generative providers, recipes per asset type, sampling from brand photos. Read when an asset is missing.
+- `references/assets.md`: checking in images, logos, sprite sheets and PBR maps (colour spaces, normals, alpha).
+- `references/3d.md`: lit 3D in Three.js: look, shadows, decals, deformable shapes, recipes, match cuts. Read with the 3D starter.
+- `references/realism.md`: the realism gate for physical actions: references, cause, what the material keeps, the one-light test.
+- `references/loops.md`: loop authoring and the seam check, including seams designed as events.
+- `references/craft-2d.md`: layout scale, line breaks, styles and image sequences for 2D pieces.
+- `references/style-ui-explainer.md`, `references/style-brand-film.md`: two reference styles broken down into moves, each mapped to a build.
 - `CHANGELOG.md`: what changed between versions and why.
 
 ## 16. Coordinating helper sessions

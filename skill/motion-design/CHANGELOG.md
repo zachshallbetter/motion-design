@@ -1,5 +1,28 @@
 # motion-design changelog
 
+## v3.0
+Merged with the production pipeline built alongside it (a HyperFrames and Three.js workflow used for an App Store
+preview, a 3D spiral-peel loop and a 4:5 brand loop), keeping v2.8's process, checks and helpers intact.
+- A second render path: HyperFrames (HTML, CSS, GSAP, rendered from time alone in headless Chrome), with Three.js for lit
+  3D. Python frames stay the path for cut-out animation of supplied photographs. New reference hyperframes.md.
+- Starters: templates/social-starter (9:16 4K, the shared social safe box as layout regions, copy, count-up and
+  reading-time helpers) and templates/3d-starter (engine plus one replaceable HERO section; vendor-three.sh pins Three.js).
+- scripts/verify.sh: file facts, expectations with a failing exit, a contact sheet, and the loop seam measured against
+  the median frame step.
+- Brief: destination in the second reply, with its rules stated before the scene sheet (destinations.md).
+- Direction for production pieces before the scene sheet: treatment, emotion curve, style frames, shot design and
+  timeline sheets (direction.md). The scene sheet gains Destination and Treatment lines.
+- Tools and generation: which tool does which job and keeping them in sync (tools.md); making missing assets code first,
+  then local tools, then paid generation with a yes first, including sampling the brand's own photos (generation.md,
+  assets.md).
+- 3D, realism and loops: lit Three.js look, shadows, decals, deformable shapes, recipes and match cuts (3d.md); the
+  realism gate with the one-light test (realism.md); loop authoring, seams designed as events, no reversed one-way events
+  (loops.md). Two reference styles broken into moves (style-ui-explainer.md, style-brand-film.md) and 2D layout rules
+  (craft-2d.md).
+- Three viewer-visible faults added: an empty first frame or text under platform UI, a one-way event looped in reverse,
+  an over-idealised object.
+- The description no longer claims requests that name another skill.
+
 ## v2.8
 From a second agent's audit after producing three cuts of the storyboard film, and the grip-to-release lab.
 - Performance verification: the single motion test becomes a risk test per distinct risk, with pass conditions written first.
