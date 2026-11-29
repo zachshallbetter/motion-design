@@ -7,7 +7,7 @@ A taxonomy of motion design, a Claude skill built on it, and a lab for testing w
 | Folder | Contents |
 |---|---|
 | `taxonomy/` | *Motion Design Taxonomy: From Origins to Craft*, exported to Markdown (v1.13 plus draft Cards K). Origins, style families, layout, camera, timing, blur, physics, light and sound; studio and practitioner chapters; technique cards with parameters, failure modes and checks. |
-| `skill/motion-design/` | The motion-design skill (v2.8): `SKILL.md`, helper scripts and reference files. Plans and builds short animations through a brief, staged approvals, a scene model, material physics, and motion and performance checks. |
+| `skill/motion-design/` | The motion-design skill (v3.0): `SKILL.md`, helper scripts, reference files and starter projects. Plans and builds short animations through a brief, direction, staged approvals, a scene model, material physics, and motion and performance checks, then renders them with Python frames or HyperFrames (HTML, GSAP, Three.js). |
 | `lab/grip-to-release/` | The first lab exercise: three takes of one paper-dart throw on the same camera and artwork, with synced playback, frame stepping, a mark for the frame where the plane feels free of the hand, and the scene data to compare against. `site/` is the page; `src/` renders the frames. |
 
 ## Why the lab exists
@@ -20,7 +20,10 @@ skill's `handoff()` and `follow_through()` checks came out of that exercise.
 ## Using the skill
 
 Zip `skill/motion-design/` and add it to Claude as a custom skill, or copy the folder into a skills directory. The
-scripts need Python with Pillow, NumPy and SciPy, and ffmpeg. `CHANGELOG.md` records what changed in each version and why.
+Python scripts need Pillow, NumPy and SciPy, and ffmpeg. The HyperFrames path and the starters need Node.js (the
+HyperFrames CLI runs through `npx` and brings its own headless Chrome); the 3D starter fetches a pinned Three.js with
+`vendor-three.sh`. `scripts/verify.sh` needs ffmpeg and Python with Pillow. `CHANGELOG.md` records what changed in each
+version and why.
 
 ## Running the lab locally
 
@@ -35,7 +38,8 @@ The page reads `frames/A.json`, `B.json`, `C.json` (base64 JPEG frames) and `met
 
 - Numeric defaults in the taxonomy and the skill are starting points. Cards mark whether a value is documented or a working default; the draft Cards K have not been tested with viewers.
 - Hands, faces and illustrated scenery drawn in code fall well short of drawn or generated artwork. The skill says so in its brief.
-- The skill's v2.8 changes were tested function by function, not yet by a full production.
+- The skill's v2.8 changes were tested function by function, not yet by a full production. The v3.0 HyperFrames path and
+  starters were used in three productions before the merge; the merged skill as a whole has not yet run a fresh production.
 
 ## Third-party material
 
