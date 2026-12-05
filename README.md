@@ -27,12 +27,27 @@ version and why.
 
 ## Running the lab locally
 
+The lab needs Python 3 with NumPy and Pillow (`pip install numpy pillow`). The packed frames and metrics the page reads are already committed under `lab/grip-to-release/site/`, so to just view the lab:
+
 ```
-cd lab/grip-to-release/src && python build_frames.py     # renders 360 frames into frames/ and writes metrics.json
-cd ../site && python -m http.server                       # then open http://localhost:8000
+cd lab/grip-to-release/site && python -m http.server      # then open http://localhost:8000
 ```
 
-The page reads `frames/A.json`, `B.json`, `C.json` (base64 JPEG frames) and `metrics.json`.
+To regenerate the frames (about a minute on a laptop), render, then pack into what the page loads:
+
+```
+cd lab/grip-to-release/src
+python build_frames.py          # writes frames/<take>_<nnn>.jpg (360 JPEGs, git-ignored) and metrics.json here
+python - <<'PY'
+import json, base64
+for t in "ABC":
+    json.dump([base64.b64encode(open(f"frames/{t}_{i:03d}.jpg", "rb").read()).decode() for i in range(120)],
+              open(f"../site/frames/{t}.json", "w"), separators=(",", ":"))
+PY
+cp metrics.json ../site/metrics.json
+```
+
+The page reads `site/frames/A.json`, `B.json`, `C.json` (arrays of 120 base64 JPEG frames) and `site/metrics.json`. This sequence reproduces the committed files.
 
 ## Status and limits
 
