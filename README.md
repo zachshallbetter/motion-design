@@ -22,8 +22,9 @@ skill's `handoff()` and `follow_through()` checks came out of that exercise.
 Zip `skill/motion-design/` and add it to Claude as a custom skill, or copy the folder into a skills directory. The
 Python scripts need Pillow, NumPy and SciPy, and ffmpeg. The HyperFrames path and the starters need Node.js (the
 HyperFrames CLI runs through `npx` and brings its own headless Chrome); the 3D starter fetches a pinned Three.js with
-`vendor-three.sh`. `scripts/verify.sh` needs ffmpeg and Python with Pillow. `CHANGELOG.md` records what changed in each
-version and why.
+`vendor-three.sh`. `scripts/verify.sh` needs ffmpeg, ffprobe, and Python 3.11 or later with Pillow. Use
+`--loop` to enforce the pixel-difference threshold for a seamless loop, or `--loop-expect designed`
+for an intentional seam. See the [loop guide](skill/motion-design/references/loops.md) for the evidence it records.
 
 ## Running the lab locally
 
