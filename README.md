@@ -1,6 +1,8 @@
 # Motion Design
 
-A taxonomy of motion design, a Claude skill built on it, and a lab for testing what viewers actually perceive.
+**Study how viewers perceive motion in interfaces.** This repository contains a motion taxonomy, a companion skill, and a lab for testing perception.
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 ## What is here
 
