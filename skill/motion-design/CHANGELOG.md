@@ -1,5 +1,9 @@
 # motion-design changelog
 
+## Unreleased
+
+- Loop verification now uses decoded frame timestamps, records its source hash, and reports failed expectations separately from incomplete evidence.
+
 ## v3.0
 Merged with the production pipeline built alongside it (a HyperFrames and Three.js workflow used for an App Store
 preview, a 3D spiral-peel loop and a 4:5 brand loop), keeping v2.8's process, checks and helpers intact.
